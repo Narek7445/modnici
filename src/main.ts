@@ -45,21 +45,21 @@ function readLook():Look{try{const v=JSON.parse(localStorage.getItem('modnici-lo
 function persist(){try{localStorage.setItem('modnici-look',JSON.stringify(state));}catch{}}
 function doll(id:string):string{
  const skin=data.skin.items[state.skin].color!,eye=data.eyes.items[state.eyes].color!,lip=data.lips.items[state.lips].color!,hair=hairColors[state.hair],mouths=['M143 205Q160 198 177 205Q160 218 143 205Z','M138 204Q160 195 182 204Q160 230 138 204Z','M140 205Q151 196 160 204Q169 196 180 205Q160 225 140 205Z','M141 204Q160 217 179 204Q160 227 141 204Z'];
- const hairSide=state.hair===2||state.hair===0?'<path d="M96 117q-38 37-34 96-1 25-17 42 36 8 56-40m139-98q38 37 34 96 1 25 17 42-36 8-56-40"/>':'';
+ const hairSide='';
  return `<svg class="doll" viewBox="0 0 340 720" role="img" aria-label="Your fashion character" xmlns="http://www.w3.org/2000/svg"><defs>
  <linearGradient id="${id}s" x2="1" y2=".2"><stop stop-color="${skin}"/><stop offset=".7" stop-color="${skin}"/><stop offset="1" stop-color="#9a604c" stop-opacity=".14"/></linearGradient>
  <linearGradient id="${id}h"><stop stop-color="#211513"/><stop offset=".5" stop-color="${hair}"/><stop offset="1" stop-color="#241613"/></linearGradient>
  <pattern id="${id}p" width="28" height="30" patternUnits="userSpaceOnUse"><path d="M14 4C7 0 4 8 12 14 4 19 10 26 15 20 21 26 26 18 18 14 26 7 20 0 14 4Z" fill="#ffe0bf"/><circle cx="15" cy="14" r="2.5" fill="#a74740"/></pattern></defs>
  <ellipse cx="170" cy="698" rx="67" ry="8" fill="#805260" opacity=".14"/>
  <g fill="url(#${id}h)" stroke="#271714" stroke-width="2.2" stroke-linejoin="round"><path d="${hairShapes[state.hair]}"/>${hairSide}</g>
- <path d="M145 238v43q17 17 34 0v-43" fill="url(#${id}s)"/>
+ <path d="M143 205c2 29-3 55-18 74q35 24 70 0c-15-19-20-45-18-74z" fill="url(#${id}s)"/>
  <path d="M139 486c-8 55-5 115 3 165l-7 28h22l13-87 12-104zM180 489c8 53 15 111 10 162l-8 28h23l15-34c4-56-2-113-10-160z" fill="url(#${id}s)"/>
  <path d="M133 672q12-6 24 2l12 17q-15 9-38 0zM184 672q12-6 22 1l15 17q-15 9-39 0z" fill="#d78f91"/>
- <path d="M124 276q34-15 70 0l17 65 18 166q-57 27-124 0l17-166z" fill="#f05b50" stroke="#c53f40" stroke-width="2"/>
- <path d="M124 280q34 18 70 0l-8 54q-28 13-55 0z" fill="#ff9b7f"/><path d="M157 290l13 9-13 9 13 9-13 9 13 9" fill="none" stroke="#39252a" stroke-width="3"/>
+ <path d="M124 282q34-18 70 0l17 59 18 166q-57 27-124 0l17-166z" fill="#f05b50" stroke="#c53f40" stroke-width="2"/>
+ <path d="M124 282q34 18 70 0l-8 52q-28 13-55 0z" fill="#ff9b7f"/><path d="M157 290l13 9-13 9 13 9-13 9 13 9" fill="none" stroke="#39252a" stroke-width="3"/>
  <path d="M130 353q32 13 61 0l17 147q-49 19-101 0z" fill="url(#${id}p)"/><path d="M123 494q48 17 98 0" fill="none" stroke="#ffc1a2" stroke-width="3"/>
- <path d="M125 292q-17 10-22 43l-15 71q-4 13 7 17 10 1 14-13l25-64m75-53q20 12 29 37l33 58q8 13-2 20-10 6-18-7l-43-53-17-41" fill="url(#${id}s)" stroke="#bd866f" stroke-width="1"/>
- <path d="M247 402q-20 2-30 20-5 9 5 14 10 3 20-8l17-13" fill="url(#${id}s)"/>
+ <path d="M126 281c-18 7-26 25-29 51l-12 74q-3 16 9 19 11 1 15-14l23-63m62-67c20 8 29 25 39 48l30 55q8 14-3 21-11 6-19-8l-40-52-17-40" fill="url(#${id}s)" stroke="#bd866f" stroke-width="1.2" stroke-linejoin="round"/>
+ <path d="M249 397q-13 4-24 17-8 10 2 17 10 5 19-6l18-13q8-7 2-14-6-7-17-1z" fill="url(#${id}s)" stroke="#bd866f" stroke-width="1.1"/>
  <ellipse cx="162" cy="158" rx="54" ry="73" fill="url(#${id}s)"/><ellipse cx="126" cy="183" rx="12" ry="6" fill="#e98e8b" opacity=".3"/><ellipse cx="198" cy="183" rx="12" ry="6" fill="#e98e8b" opacity=".3"/>
  <path d="M115 151q17-13 35 0-17 19-35 0m38 0q17-13 35 0-17 19-35 0" fill="#fff"/><ellipse cx="133" cy="151" rx="7" ry="9" fill="${eye}"/><ellipse cx="172" cy="151" rx="7" ry="9" fill="${eye}"/><circle cx="134" cy="152" r="3.6" fill="#211c23"/><circle cx="173" cy="152" r="3.6" fill="#211c23"/><circle cx="136" cy="148" r="2.3" fill="#fff"/><circle cx="175" cy="148" r="2.3" fill="#fff"/>
  <path d="M114 145q19-14 37-2m20 0q18-12 38 2" fill="none" stroke="#50342e" stroke-width="3.5" stroke-linecap="round"/><path d="M160 157l-5 23q5 4 11 0" fill="none" stroke="#b77c68" stroke-width="1.8"/><path d="${mouths[state.shape]}" fill="${lip}" stroke="#a34e58" stroke-width="1.2"/>
