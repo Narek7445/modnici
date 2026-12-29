@@ -1,0 +1,1 @@
+{"name":"modnici","private":true,"version":"0.2.0","type":"module","scripts":{"dev":"vite","build":"tsc -b && vite build","preview":"vite preview","typecheck":"tsc --noEmit"},"devDependencies":{"typescript":"^5.9.3","vite":"^7.2.2"}}
