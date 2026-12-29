@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9e9ee"><meta name="description" content="Модницы — your own fashion story starts here.">
+<title>МОДНИЦЫ — Your fashion story</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+:root{--ink:#28212b;--muted:#897d88;--pink:#e85b91;--pink2:#ff8db3;--rose:#f8dce6;--paper:#fffaf9;--line:#eadde2;--plum:#5d3d58;--shadow:0 24px 70px #6b3f5820}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'DM Sans',sans-serif;color:var(--ink)}body{background:#f8edf0;overflow-x:hidden}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #a64c78;outline-offset:3px}.screen{min-height:100svh;position:relative;overflow:hidden}.hidden{display:none!important}
+#home{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(120deg,#f9e9ed 0%,#f6dce5 48%,#f4c9d8 100%)}.home-copy{z-index:2;display:flex;flex-direction:column;justify-content:center;padding:7vw 5vw 7vw 10vw}.brand{font-size:12px;letter-spacing:.32em;font-weight:800;color:#a85c7d}.brand span{color:var(--pink)}.eyebrow{display:flex;align-items:center;gap:12px;color:#a35d7a;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;margin:54px 0 18px}.eyebrow:before{content:'';height:1px;width:32px;background:#c987a2}.hero-title{font:600 clamp(64px,9vw,132px)/.83 'Playfair Display',serif;letter-spacing:-.065em;margin:0;color:#432d40}.hero-title em{font-style:normal;color:var(--pink);display:block;margin-left:8vw}.hero-sub{max-width:390px;color:#786875;font-size:15px;line-height:1.8;margin:30px 0 38px}.primary{border:0;border-radius:4px;padding:19px 30px;background:var(--pink);color:white;font-weight:800;letter-spacing:.13em;text-transform:uppercase;box-shadow:0 12px 26px #d84c8640;transition:.22s;display:inline-flex;align-items:center;justify-content:center;gap:25px}.primary:hover{background:#d84d83;transform:translateY(-3px);box-shadow:0 17px 30px #d84c8650}.primary .arrow{font-size:20px;font-weight:400}.home-foot{position:absolute;bottom:28px;left:10vw;color:#a18b98;font-size:10px;letter-spacing:.15em}.home-art{position:relative;min-height:100svh;display:grid;place-items:center}.art-disc{position:absolute;width:min(70vw,690px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7f4,#efb8cb 68%,#e8a2bb);box-shadow:inset -30px -25px 70px #bb6b8b20}.art-disc:before,.art-disc:after{content:'';position:absolute;border:1px solid #ffffff80;border-radius:50%;inset:7%;}.art-disc:after{inset:14%}.spark{position:absolute;color:#fff;font-size:28px;z-index:2}.spark.s1{top:17%;left:18%}.spark.s2{right:14%;top:29%;font-size:18px}.spark.s3{bottom:20%;left:18%;font-size:15px}.hero-avatar{position:relative;z-index:1;width:min(54vw,480px);height:min(82vh,650px);filter:drop-shadow(0 28px 25px #79465b25);animation:float 5s ease-in-out infinite}.hero-avatar svg{width:100%;height:100%}@keyframes float{50%{transform:translateY(-12px) rotate(1deg)}}
+.corner-note{position:absolute;right:35px;bottom:30px;color:#a06d83;font-size:10px;letter-spacing:.18em;writing-mode:vertical-rl}
+#customize{background:linear-gradient(135deg,#fbf6f3,#f7e7ec 55%,#f2dce5);padding:26px clamp(18px,5vw,76px) 34px}.topbar{display:flex;justify-content:space-between;align-items:center;max-width:1450px;margin:0 auto 25px}.back{border:0;background:transparent;color:#806a78;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:12px 0}.back:hover{color:var(--pink)}.step{font-size:10px;letter-spacing:.2em;color:#a28b98;font-weight:800}.step b{color:var(--pink)}.custom-head{text-align:center;margin:12px auto 26px}.custom-head .kicker{font-size:10px;letter-spacing:.28em;color:var(--pink);font-weight:800}.custom-head h1{font:600 clamp(35px,4vw,53px)/1.1 'Playfair Display',serif;margin:9px 0;color:#493347}.custom-head p{color:#92818b;font-size:13px;margin:0}
+.editor{max-width:1280px;margin:auto;display:grid;grid-template-columns:minmax(300px,.85fr) minmax(420px,1.15fr);gap:clamp(22px,4vw,62px);align-items:stretch}.preview-panel{background:linear-gradient(160deg,#f4dce5,#edc8d7);border:1px solid #fff9;border-radius:8px;min-height:590px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}.preview-panel:before{content:'';position:absolute;width:75%;aspect-ratio:1;border-radius:50%;background:#fff5;top:10%;left:12%}.preview-panel:after{content:'';position:absolute;bottom:0;left:0;right:0;height:25%;background:linear-gradient(0deg,#d99bb450,transparent)}.preview-label{position:absolute;top:24px;left:26px;z-index:2;font-size:9px;letter-spacing:.2em;color:#9b6e85;font-weight:800}.avatar-wrap{height:490px;width:310px;max-width:90%;z-index:1;filter:drop-shadow(0 20px 20px #7b4b6220);transition:transform .3s}.avatar-wrap:hover{transform:translateY(-4px)}.avatar-wrap svg{height:100%;width:100%}.preview-name{position:absolute;bottom:22px;z-index:2;text-align:center;color:#865f75;font:600 20px 'Playfair Display',serif;letter-spacing:.06em}.preview-name small{display:block;font:700 9px 'DM Sans';letter-spacing:.2em;margin-top:5px;color:#a47d91}
+.controls{background:#fffdfc;border:1px solid #fff;border-radius:8px;padding:25px 28px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:590px}.control-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.control-title h2{font:600 24px 'Playfair Display';margin:0}.control-title span{font-size:9px;color:#b19aa6;letter-spacing:.16em;font-weight:800}.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;border-bottom:1px solid var(--line);padding-bottom:14px}.tab{border:0;background:#faf4f6;color:#927f8a;border-radius:4px;padding:11px 3px 9px;font-size:10px;font-weight:800;transition:.2s}.tab .tab-icon{display:block;font-size:17px;margin-bottom:5px}.tab.active{background:#f9e0e9;color:#bd4779;box-shadow:inset 0 -2px var(--pink)}.option-area{padding-top:22px;min-height:300px}.option-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.option-heading h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0}.option-heading span{font-size:11px;color:#ad9ba5}.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.choice{border:1px solid #eee3e8;background:white;border-radius:5px;padding:8px 5px 9px;color:#8a7883;transition:.18s;min-width:0}.choice:hover{border-color:#e6a2bc;transform:translateY(-2px)}.choice.selected{border:1.5px solid var(--pink);background:#fff5f8;box-shadow:0 0 0 2px #f8dce7}.choice .swatch{height:42px;width:42px;display:block;border-radius:50%;margin:0 auto 7px;border:2px solid #fff;box-shadow:0 0 0 1px #eadde3}.choice .choice-name{font-size:9px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hair-choice{min-height:88px}.hair-sample{height:47px;display:grid;place-items:center;margin-bottom:5px}.hair-sample svg{height:45px;width:45px}.style-choice{min-height:83px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}.lip-sample{width:37px;height:20px;border-radius:50% 50% 48% 48%;background:#d66c80;position:relative}.lip-sample:after{content:'';position:absolute;left:8px;right:8px;top:9px;border-top:1px solid #a54d62}.control-footer{margin-top:auto;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.reset{border:0;background:none;color:#a28d99;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:12px 0}.finish{padding:15px 20px;font-size:10px;gap:16px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#382a38;color:white;padding:13px 20px;border-radius:4px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){#home{grid-template-columns:1fr;min-height:100svh}.home-copy{padding:55px 9vw 25px;min-height:55svh}.eyebrow{margin-top:45px}.hero-title{font-size:clamp(65px,16vw,110px)}.hero-title em{margin-left:14vw}.hero-sub{margin:22px 0}.home-art{min-height:42svh}.art-disc{width:min(72vw,390px)}.hero-avatar{height:43svh;width:55vw}.home-foot{left:9vw;bottom:15px}.corner-note{right:15px;bottom:16px}.editor{grid-template-columns:1fr;max-width:560px}.preview-panel{min-height:430px}.avatar-wrap{height:365px}.controls{min-height:540px}.custom-head{margin-bottom:20px}}
+@media(max-width:480px){#customize{padding:15px 13px 22px}.topbar{margin-bottom:12px}.custom-head h1{font-size:36px}.preview-panel{min-height:365px}.avatar-wrap{height:320px}.controls{padding:19px 15px;min-height:520px}.tab{font-size:8px}.tab .tab-icon{font-size:15px}.choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.option-area{min-height:300px}.step{font-size:8px}}
+</style>
+</head>
+<body>
+<main id="home" class="screen">
+<section class="home-copy">
+<div class="brand">МОДНИЦЫ<span>.</span></div>
+<div class="eyebrow">A world made for your style</div>
+<h1 class="hero-title">YOUR<br><em>STORY.</em></h1>
+<p class="hero-sub">A little glamour. A lot of personality. Create your own look and step into a world where every detail is yours.</p>
+<button class="primary" id="playBtn">Play now <span class="arrow">↗</span></button>
+<div class="home-foot">A NEW GENERATION OF FASHION GAMES &nbsp;·&nbsp; EST. 2026</div>
+</section>
+<section class="home-art" aria-label="Fashion character illustration">
+<div class="art-disc"></div><span class="spark s1">✳</span><span class="spark s2">✦</span><span class="spark s3">✧</span>
+<div class="hero-avatar" id="heroAvatar"></div><div class="corner-note">FASHION IS YOURS — OWN IT</div>
+</section>
+</main>
+<main id="customize" class="screen hidden">
+<header class="topbar"><button class="back" id="backBtn">← &nbsp; Back</button><div class="brand">МОДНИЦЫ<span>.</span></div><div class="step">YOUR LOOK &nbsp; <b>01</b> / 01</div></header>
+<div class="custom-head"><div class="kicker">THE FIRST IMPRESSION</div><h1>Create your character</h1><p>Make her unmistakably you. Every detail matters.</p></div>
+<section class="editor">
+<div class="preview-panel"><div class="preview-label">CHARACTER PREVIEW · LIVE</div><div class="avatar-wrap" id="avatarPreview"></div><div class="preview-name">YOUR GIRL<small>THE STORY BEGINS HERE</small></div></div>
+<div class="controls">
+<div class="control-title"><h2>Personalize</h2><span>01 — APPEARANCE</span></div>
+<nav class="tabs" id="tabs" aria-label="Character customization">
+<button class="tab active" data-tab="hair"><span class="tab-icon">♧</span>HAIR</button>
+<button class="tab" data-tab="eyes"><span class="tab-icon">◉</span>EYES</button>
+<button class="tab" data-tab="skin"><span class="tab-icon">◌</span>SKIN</button>
+<button class="tab" data-tab="lipsColor"><span class="tab-icon">♡</span>LIPS</button>
+<button class="tab" data-tab="lipsStyle"><span class="tab-icon">⌣</span>SHAPE</button>
+</nav>
+<div class="option-area" id="optionArea"></div>
+<div class="control-footer"><button class="reset" id="resetBtn">↺ &nbsp; Reset look</button><button class="primary finish" id="finishBtn">Continue <span class="arrow">→</span></button></div>
+</div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const defaults={hair:0,eyes:0,skin:2,lipsColor:0,lipsStyle:0};
+const state={...defaults};
+const hairColors=['#30212a','#6c3e2e','#b77b45','#d9b47a','#e4d5ca','#a85b75'];
+const hairNames=['Midnight','Chestnut','Caramel','Honey blonde','Platinum','Rose brown'];
+const eyeColors=['#5b876e','#6c91ae','#795a42','#657078','#8c668e','#29232b'];
+const eyeNames=['Emerald','Ocean','Hazel','Storm','Amethyst','Espresso'];
+const skinColors=['#f6d7c2','#e8b99d','#c98e6c','#a96d50','#754a3a','#f0c8b3'];
+const skinNames=['Porcelain','Peach','Warm beige','Sun-kissed','Deep','Rose beige'];
+const lipColors=['#d66c80','#b84c68','#e68a91','#a9445b','#c77a88','#a85a4d'];
+const lipNames=['Soft rose','Classic red','Peach','Berry','Dusty pink','Terracotta'];
+const lipStyles=['Natural','Full','Cupid’s bow','Soft smile'];
+const hairPaths=[
+'<path d="M83 157 Q56 96 91 49 Q116 13 161 26 Q218 28 224 91 Q232 128 211 174 L193 152 Q200 96 173 74 Q145 92 105 82 Q110 126 96 166Z" fill="HAIR"/>',
+'<path d="M78 158 Q55 92 91 50 Q117 15 162 26 Q220 29 226 93 L217 181 L194 151 Q207 99 174 69 Q147 91 105 80 Q112 128 96 171Z" fill="HAIR"/><path d="M83 91 Q55 146 75 202 L95 181 L103 104Z" fill="HAIR"/>',
+'<path d="M80 158 Q53 91 91 48 Q119 12 162 25 Q218 27 226 91 Q238 151 211 187 L194 150 Q203 99 173 70 Q146 91 105 81 Q111 126 96 167Z" fill="HAIR"/><path d="M211 112 Q241 154 218 203 L198 183 L192 112Z" fill="HAIR"/>',
+'<path d="M80 160 Q53 91 91 48 Q119 12 162 25 Q218 27 226 91 Q231 119 212 163 L196 146 Q202 96 173 70 Q146 91 105 81 Q111 126 96 167Z" fill="HAIR"/><path d="M104 72 Q135 91 172 65 Q155 92 112 94Z" fill="HAIR"/>',
+'<path d="M80 160 Q53 91 91 48 Q119 12 162 25 Q218 27 226 91 Q231 119 212 163 L196 146 Q202 96 173 70 Q146 91 105 81 Q111 126 96 167Z" fill="HAIR"/><path d="M92 47 Q75 89 105 119 Q82 103 79 78Z" fill="#ffffff" opacity=".5"/>',
+'<path d="M80 160 Q53 91 91 48 Q119 12 162 25 Q218 27 226 91 Q231 119 212 163 L196 146 Q202 96 173 70 Q146 91 105 81 Q111 126 96 167Z" fill="HAIR"/>'
+];
+function avatarSvg(){
+const skin=skinColors[state.skin], hair=hairColors[state.hair], eyes=eyeColors[state.eyes], lip=lipColors[state.lipsColor];
+const hairBack=hairPaths[state.hair].replaceAll('HAIR',hair);
+const style=state.lipsStyle;
+let mouth=style===0?'M132 150 Q150 157 168 150 Q150 164 132 150Z':style===1?'M128 149 Q150 158 172 149 Q150 174 128 149Z':style===2?'M130 151 Q141 144 150 151 Q159 144 170 151 Q150 166 130 151Z':'M130 150 Q150 162 170 150 Q150 171 130 150Z';
+return `<svg viewBox="0 0 300 560" role="img" aria-label="Your customized fashion character" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="dress" x2="1" y2="1"><stop stop-color="#f18bb0"/><stop offset="1" stop-color="#c94e83"/></linearGradient><linearGradient id="skinShade" x2="1" y2="0"><stop stop-color="${skin}"/><stop offset="1" stop-color="${skin}" stop-opacity=".78"/></linearGradient></defs>
+<ellipse cx="150" cy="538" rx="76" ry="10" fill="#9f6680" opacity=".15"/>
+<!-- legs --> <path d="M126 350 L123 465 Q119 488 113 511 L130 514 L148 451 L153 365Z M158 357 L164 455 L171 511 L188 511 L184 449 L184 350Z" fill="url(#skinShade)"/>
+<path d="M111 508 Q120 503 132 510 L135 526 Q127 535 104 529 Q101 521 111 508Z M170 508 Q180 503 189 508 L199 525 Q195 534 171 529Z" fill="#a94f65"/>
+<!-- torso dress --> <path d="M116 211 Q150 199 184 211 L199 301 L215 384 Q151 407 85 384 L102 300Z" fill="url(#dress)"/><path d="M116 211 Q150 229 184 211 L171 244 Q150 255 129 244Z" fill="#fff0f4"/><path d="M100 302 Q150 320 201 302 L215 384 Q151 407 85 384Z" fill="#e96f9e" opacity=".6"/><path d="M150 249 L150 389" stroke="#fff" opacity=".24" stroke-width="2"/>
+<!-- arms --> <path d="M111 224 Q95 236 92 275 L78 333 Q75 346 86 348 Q97 347 101 332 L125 271Z M188 224 Q205 236 208 275 L221 333 Q224 346 213 348 Q202 347 198 332 L175 271Z" fill="url(#skinShade)"/><path d="M78 333 Q70 347 81 352 Q93 355 99 339 L93 330Z M221 333 Q229 347 218 352 Q206 355 200 339 L206 330Z" fill="${skin}"/>
+<!-- neck --> <path d="M133 184 L133 222 Q150 239 167 222 L167 184Z" fill="${skin}"/>
+<!-- hair behind --> ${hairBack}
+<!-- face --> <ellipse cx="150" cy="128" rx="58" ry="72" fill="url(#skinShade)"/>
+<!-- ears --> <ellipse cx="91" cy="135" rx="10" ry="17" fill="${skin}"/><ellipse cx="209" cy="135" rx="10" ry="17" fill="${skin}"/>
+<!-- fringe --> <path d="M94 113 Q86 52 135 44 Q182 32 205 74 Q214 94 205 115 Q187 87 169 83 Q140 104 104 91Z" fill="${hair}"/>
+<path d="M102 89 Q119 55 144 57 Q130 75 130 96Z" fill="${hair}" opacity=".9"/>
+<!-- brows --> <path d="M112 119 Q126 111 138 118 M163 118 Q176 111 189 119" fill="none" stroke="#65443e" stroke-width="3" stroke-linecap="round"/>
+<!-- eyes --> <ellipse cx="126" cy="135" rx="10" ry="6.5" fill="#fff"/><ellipse cx="175" cy="135" rx="10" ry="6.5" fill="#fff"/><circle cx="127" cy="135" r="5" fill="${eyes}"/><circle cx="176" cy="135" r="5" fill="${eyes}"/><circle cx="128" cy="134" r="2" fill="#27202a"/><circle cx="177" cy="134" r="2" fill="#27202a"/><circle cx="129" cy="132" r="1.5" fill="#fff"/><circle cx="178" cy="132" r="1.5" fill="#fff"/>
+<!-- nose --> <path d="M150 137 L146 153 Q150 157 155 153" fill="none" stroke="#bd806d" stroke-width="2" stroke-linecap="round"/>
+<!-- lips --> <path d="${mouth}" fill="${lip}" stroke="#a95064" stroke-width="1"/>
+<!-- earrings --> <circle cx="91" cy="157" r="4" fill="#e8c27c"/><circle cx="209" cy="157" r="4" fill="#e8c27c"/>
+<!-- hair shine --> <path d="M105 65 Q120 42 142 42" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width="5" stroke-linecap="round"/>
+</svg>`;
+}
+function renderAvatar(){const svg=avatarSvg();document.getElementById('avatarPreview').innerHTML=svg;document.getElementById('heroAvatar').innerHTML=svg;}
+const tabs=[['hair','Hair style'],['eyes','Eye colour'],['skin','Skin tone'],['lipsColor','Lip colour'],['lipsStyle','Lip style']];
+const data={
+hair:{title:'Choose your hairstyle',hint:'6 signature looks',names:hairNames,colors:hairColors},
+eyes:{title:'Choose your eye colour',hint:'Find your sparkle',names:eyeNames,colors:eyeColors},
+skin:{title:'Choose your skin tone',hint:'Every shade is beautiful',names:skinNames,colors:skinColors},
+lipsColor:{title:'Choose your lip colour',hint:'A little finishing touch',names:lipNames,colors:lipColors},
+lipsStyle:{title:'Choose your lip shape',hint:'Your signature smile',names:lipStyles}
+};
+let active='hair';
+function renderOptions(){
+document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===active));
+const d=data[active];let html=`<div class="option-heading"><h3>${d.title}</h3><span>${d.hint}</span></div><div class="choices">`;
+d.names.forEach((name,i)=>{
+const selected=state[active]===i;
+if(active==='hair'){const sample=hairPaths[i].replaceAll('HAIR',hairColors[i]);html+=`<button class="choice hair-choice ${selected?'selected':''}" data-index="${i}" aria-pressed="${selected}"><span class="hair-sample"><svg viewBox="65 15 175 190">${sample}</svg></span><span class="choice-name">${name}</span></button>`;}
+else if(active==='lipsStyle'){html+=`<button class="choice style-choice ${selected?'selected':''}" data-index="${i}" aria-pressed="${selected}"><span class="lip-sample" style="transform:scaleY(${i===1?1.25:1})"></span><span class="choice-name">${name}</span></button>`;}
+else{html+=`<button class="choice ${selected?'selected':''}" data-index="${i}" aria-pressed="${selected}"><span class="swatch" style="background:${d.colors[i]}"></span><span class="choice-name">${name}</span></button>`;}
+});
+document.getElementById('optionArea').innerHTML=html+'</div>';
+document.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{state[active]=Number(btn.dataset.index);renderOptions();renderAvatar();}));
+}
+document.getElementById('playBtn').addEventListener('click',()=>{document.getElementById('home').classList.add('hidden');document.getElementById('customize').classList.remove('hidden');renderOptions();renderAvatar();window.scrollTo({top:0,behavior:'instant'});});
+document.getElementById('backBtn').addEventListener('click',()=>{document.getElementById('customize').classList.add('hidden');document.getElementById('home').classList.remove('hidden');window.scrollTo({top:0,behavior:'instant'});});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;active=b.dataset.tab;renderOptions();});
+document.getElementById('resetBtn').addEventListener('click',()=>{Object.assign(state,defaults);renderOptions();renderAvatar();});
+document.getElementById('finishBtn').addEventListener('click',()=>{const t=document.getElementById('toast');t.textContent='Your look is saved for this session. The adventure is coming soon!';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);});
+renderAvatar();
+</script>
+</body></html>
