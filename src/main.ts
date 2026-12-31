@@ -43,31 +43,35 @@ app.innerHTML=`
 </main><div class="toast" id="toast" role="status" aria-live="polite"></div></div>`;
 function readLook():Look{try{const v=JSON.parse(localStorage.getItem('modnici-look')||'null') as Partial<Look>|null;if(v)return Object.fromEntries((Object.keys(defaults) as Part[]).map(k=>[k,Number.isInteger(v[k])&&v[k]!>=0&&v[k]!<data[k].items.length?v[k]:defaults[k]])) as Look;}catch{}return {...defaults};}
 function persist(){try{localStorage.setItem('modnici-look',JSON.stringify(state));}catch{}}
-function doll(id:string):string{
- const skin=data.skin.items[state.skin].color!,eye=data.eyes.items[state.eyes].color!,lip=data.lips.items[state.lips].color!,hair=hairColors[state.hair],mouths=['M143 205Q160 198 177 205Q160 218 143 205Z','M138 204Q160 195 182 204Q160 230 138 204Z','M140 205Q151 196 160 204Q169 196 180 205Q160 225 140 205Z','M141 204Q160 217 179 204Q160 227 141 204Z'];
- const hairSide='';
- return `<svg class="doll" viewBox="0 0 340 720" role="img" aria-label="Your fashion character" xmlns="http://www.w3.org/2000/svg"><defs>
- <linearGradient id="${id}s" x2="1" y2=".2"><stop stop-color="${skin}"/><stop offset=".7" stop-color="${skin}"/><stop offset="1" stop-color="#9a604c" stop-opacity=".14"/></linearGradient>
- <linearGradient id="${id}h"><stop stop-color="#211513"/><stop offset=".5" stop-color="${hair}"/><stop offset="1" stop-color="#241613"/></linearGradient>
- <pattern id="${id}p" width="28" height="30" patternUnits="userSpaceOnUse"><path d="M14 4C7 0 4 8 12 14 4 19 10 26 15 20 21 26 26 18 18 14 26 7 20 0 14 4Z" fill="#ffe0bf"/><circle cx="15" cy="14" r="2.5" fill="#a74740"/></pattern></defs>
- <ellipse cx="170" cy="698" rx="67" ry="8" fill="#805260" opacity=".14"/>
- <g fill="url(#${id}h)" stroke="#271714" stroke-width="2.2" stroke-linejoin="round"><path d="${hairShapes[state.hair]}"/>${hairSide}</g>
- <path d="M143 205c2 29-3 55-18 74q35 24 70 0c-15-19-20-45-18-74z" fill="url(#${id}s)"/>
- <path d="M139 486c-8 55-5 115 3 165l-7 28h22l13-87 12-104zM180 489c8 53 15 111 10 162l-8 28h23l15-34c4-56-2-113-10-160z" fill="url(#${id}s)"/>
- <path d="M133 672q12-6 24 2l12 17q-15 9-38 0zM184 672q12-6 22 1l15 17q-15 9-39 0z" fill="#d78f91"/>
- <path d="M124 282q34-18 70 0l17 59 18 166q-57 27-124 0l17-166z" fill="#f05b50" stroke="#c53f40" stroke-width="2"/>
- <path d="M124 282q34 18 70 0l-8 52q-28 13-55 0z" fill="#ff9b7f"/><path d="M157 290l13 9-13 9 13 9-13 9 13 9" fill="none" stroke="#39252a" stroke-width="3"/>
- <path d="M130 353q32 13 61 0l17 147q-49 19-101 0z" fill="url(#${id}p)"/><path d="M123 494q48 17 98 0" fill="none" stroke="#ffc1a2" stroke-width="3"/>
- <path d="M126 281c-18 7-26 25-29 51l-12 74q-3 16 9 19 11 1 15-14l23-63m62-67c20 8 29 25 39 48l30 55q8 14-3 21-11 6-19-8l-40-52-17-40" fill="url(#${id}s)" stroke="#bd866f" stroke-width="1.2" stroke-linejoin="round"/>
- <path d="M249 397q-13 4-24 17-8 10 2 17 10 5 19-6l18-13q8-7 2-14-6-7-17-1z" fill="url(#${id}s)" stroke="#bd866f" stroke-width="1.1"/>
- <ellipse cx="162" cy="158" rx="54" ry="73" fill="url(#${id}s)"/><ellipse cx="126" cy="183" rx="12" ry="6" fill="#e98e8b" opacity=".3"/><ellipse cx="198" cy="183" rx="12" ry="6" fill="#e98e8b" opacity=".3"/>
- <path d="M115 151q17-13 35 0-17 19-35 0m38 0q17-13 35 0-17 19-35 0" fill="#fff"/><ellipse cx="133" cy="151" rx="7" ry="9" fill="${eye}"/><ellipse cx="172" cy="151" rx="7" ry="9" fill="${eye}"/><circle cx="134" cy="152" r="3.6" fill="#211c23"/><circle cx="173" cy="152" r="3.6" fill="#211c23"/><circle cx="136" cy="148" r="2.3" fill="#fff"/><circle cx="175" cy="148" r="2.3" fill="#fff"/>
- <path d="M114 145q19-14 37-2m20 0q18-12 38 2" fill="none" stroke="#50342e" stroke-width="3.5" stroke-linecap="round"/><path d="M160 157l-5 23q5 4 11 0" fill="none" stroke="#b77c68" stroke-width="1.8"/><path d="${mouths[state.shape]}" fill="${lip}" stroke="#a34e58" stroke-width="1.2"/>
- <path d="M109 118c-3-46 23-82 62-83 48-2 72 42 61 91-12-20-25-28-39-29-20 15-53 19-84 21z" fill="url(#${id}h)" stroke="#281816" stroke-width="2"/><path d="M110 124c12-38 41-48 64-43 19 4 34-3 47-16-4 31-28 49-54 54-24 5-42-1-57 5z" fill="${hair}" stroke="#281816" stroke-width="2"/>
- <path d="M107 165q-13 4-4 19 11 8 15-3m90-16q13 4 4 19-11 8-15-3" fill="none" stroke="#e4bd76" stroke-width="3"/><path d="M119 75q18-29 42-29m28 0q19 8 27 29" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="4"/>
+function doll():string{
+ return `<svg class="doll mannequin" viewBox="0 0 340 720" role="img" aria-label="Plain unstyled female mannequin" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="mannequin-skin" x1="0" y1="0" x2="1" y2="0.15"><stop stop-color="#d9ad91"/><stop offset=".48" stop-color="#f0cfb5"/><stop offset="1" stop-color="#c99479"/></linearGradient>
+  <linearGradient id="mannequin-shadow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b98269"/><stop offset=".48" stop-color="#f0cdb3"/><stop offset="1" stop-color="#c38d72"/></linearGradient>
+ </defs>
+ <ellipse cx="170" cy="700" rx="72" ry="8" fill="#805260" opacity=".10"/>
+ <!-- Legs -->
+ <path d="M133 452 C130 510 128 574 130 635 L125 679 Q124 690 136 691 L157 691 Q165 688 162 678 L166 632 L177 526 L181 452Z" fill="url(#mannequin-skin)"/>
+ <path d="M179 452 C184 510 193 571 193 632 L188 678 Q186 690 198 691 L219 691 Q229 688 224 678 L218 631 L210 526 L207 452Z" fill="url(#mannequin-shadow)"/>
+ <!-- Feet -->
+ <path d="M126 677 Q140 672 159 679 L171 694 Q173 700 164 701 L127 701 Q115 697 126 677Z" fill="#d5a78d"/>
+ <path d="M189 678 Q204 672 221 679 L237 695 Q239 701 227 701 L190 701 Q180 697 189 678Z" fill="#c99479"/>
+ <!-- Arms, relaxed and undecorated -->
+ <path d="M119 260 C98 270 91 293 88 324 L72 407 Q69 425 81 430 Q94 434 99 416 L122 344 L139 291Z" fill="url(#mannequin-shadow)"/>
+ <path d="M218 260 C239 270 247 293 252 324 L271 407 Q275 424 263 430 Q250 434 244 416 L220 344 L201 291Z" fill="url(#mannequin-skin)"/>
+ <path d="M72 407 Q65 421 73 435 Q79 445 88 437 L98 420 Q101 409 91 405Z" fill="#d8ad92"/>
+ <path d="M271 407 Q279 421 270 435 Q264 445 255 437 L245 420 Q242 409 252 405Z" fill="#d2a187"/>
+ <!-- Torso: plain, no clothing or ornament -->
+ <path d="M133 253 Q151 264 170 264 Q189 264 207 253 C222 268 230 289 232 318 L222 385 Q216 421 220 466 Q170 488 120 466 Q124 421 118 385 L108 318 C110 289 118 268 133 253Z" fill="url(#mannequin-skin)"/>
+ <path d="M133 253 Q151 264 170 264 Q189 264 207 253" fill="none" stroke="#bd8c73" stroke-width="1.5" opacity=".55"/>
+ <!-- Neck -->
+ <path d="M148 207 L148 267 Q170 282 192 267 L192 207Z" fill="url(#mannequin-skin)"/>
+ <!-- Simple blank head with a subtle nose; no hair, makeup, eyes, or lips -->
+ <path d="M170 62 C132 62 111 94 113 145 C114 190 137 222 170 228 C203 222 226 190 227 145 C229 94 208 62 170 62Z" fill="url(#mannequin-skin)"/>
+ <path d="M170 145 L165 174 Q170 179 176 174" fill="none" stroke="#bd8b73" stroke-width="2" stroke-linecap="round" opacity=".7"/>
  </svg>`;
 }
-function renderDolls(){document.querySelector('#hero-doll')!.innerHTML=doll('hero');document.querySelector('#preview-doll')!.innerHTML=doll('preview');}
+function renderDolls(){document.querySelector('#hero-doll')!.innerHTML=doll();document.querySelector('#preview-doll')!.innerHTML=doll();}
 function renderOptions(){
  const d=data[active];document.querySelectorAll<HTMLButtonElement>('[data-part]').forEach(b=>{const on=b.dataset.part===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
  document.querySelector('#option-title')!.textContent=d.title;document.querySelector('#option-subtitle')!.textContent=d.subtitle;document.querySelector('#option-count')!.textContent=`${String(state[active]+1).padStart(2,'0')} / ${String(d.items.length).padStart(2,'0')}`;
