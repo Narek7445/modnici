@@ -10,15 +10,6 @@ const data: Record<Part, { title: string; subtitle: string; items: { name: strin
   lips: { title: 'Pick your lip colour', subtitle: 'The finishing touch.', items: ['Rosewater','Cherry red','Peach nude','Berry','Petal pink','Terracotta'].map((name,i)=>({name,color:['#cf7181','#b84352','#d88d7d','#98475f','#df9ba4','#a95e4d'][i]})) },
   shape: { title: 'Choose your lip style', subtitle: 'Your smile, your rules.', items: ['Natural','Full','Cupid’s bow','Soft smile'].map((name,i)=>({name,kind:['natural','full','cupid','smile'][i]})) }
 };
-const hairColors=['#38221f','#704332','#b4774b','#d7b17b','#e5d7c7','#9c526b'];
-const hairShapes=[
-  'M95 244C52 206 64 105 99 66 135 25 209 34 244 80c32 44 22 123-8 163l-25-30H121z',
-  'M96 242C63 192 70 95 111 56c39-34 103-19 131 22 28 43 18 119-5 159l-30-25H121z',
-  'M94 244C48 205 58 99 98 62c41-42 115-34 151 10 37 47 22 126-10 166l-24-30H120z',
-  'M95 240C61 191 68 93 108 57c40-37 104-22 132 18 29 44 20 116-5 160l-28-27H120z',
-  'M98 239C66 188 73 93 111 56c39-36 102-24 130 18 28 45 17 112-6 159l-28-26H120z',
-  'M95 214C65 161 77 77 118 50c42-27 93-9 120 25 29 38 20 105-7 139l-24-21H120z'
-];
 const state = readLook();
 let active: Part = 'hair';
 const app=document.querySelector<HTMLDivElement>('#app')!;
